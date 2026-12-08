@@ -64,7 +64,7 @@ section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:gr
 
 <section id="certificates"><div class="wrap">
 <div class="section-head"><div class="mono">05 / CERTIFICATES</div><div><h2>Proof of learning.<br>Progress in practice.</h2><p>A collection of professional learning achievements across artificial intelligence, business analytics, finance, technology and career readiness. Select any certificate to view the original document.</p></div></div>
-<div class="certificate-intro"><span class="mono">MY LEARNING ARCHIVE · 2026</span><span class="certificate-count" id="certificateCount">31 UNIQUE CERTIFICATES</span></div>
+<div class="certificate-intro"><span class="mono">MY LEARNING ARCHIVE · 2026</span><span class="certificate-count" id="certificateCount">31 CERTIFICATES</span></div>
 <details class="certificate-dropdown"><summary>View all certificates</summary>
 <div class="certificate-tools"><input id="certificateSearch" type="search" placeholder="Search certificates or skills..." aria-label="Search certificates"><select id="certificateFilter" aria-label="Filter certificates"><option value="all">All certificates</option><option value="linkedin">LinkedIn Learning</option><option value="ey">Ernst & Young</option><option value="ai">Artificial Intelligence</option><option value="finance">Finance & Markets</option><option value="business">Business & Professional</option></select></div>
 <div class="certificate-grid" id="certificateGrid">
@@ -76,37 +76,7 @@ section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:gr
 </main><footer class="wrap"><span>© <span id="year"></span> Nitin Bhadiri</span><a href="#home">Back to top ↑</a></footer>
 <div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-label="Certificate viewer"><div class="certificate-dialog"><div class="certificate-modal-head"><strong id="certificateModalTitle">Certificate</strong><div class="certificate-modal-actions"><a id="certificateDownload" href="certificates/all-certificates.pdf" download>Download PDF ↓</a><button type="button" id="certificateClose" aria-label="Close certificate viewer">Close ✕</button></div></div><iframe id="certificateFrame" title="Certificate PDF viewer" src="about:blank"></iframe></div></div>
 <script>
-const certificateData = [
-{t:"Introduction to Artificial Intelligence",p:"LinkedIn Learning",page:1,c:"ai"},
-{t:"Excel with Copilot: AI-Driven Data Analysis",p:"LinkedIn Learning",page:2,c:"business"},
-{t:"Understanding Capital Markets",p:"LinkedIn Learning",page:3,c:"finance"},
-{t:"Claude 101 by Anthropic",p:"LinkedIn Learning",page:4,c:"ai"},
-{t:"Generative AI: Introduction to Large Language Models",p:"LinkedIn Learning",page:5,c:"ai"},
-{t:"Excel and ChatGPT: Data Analysis Power Tips",p:"LinkedIn Learning",page:6,c:"business"},
-{t:"Machine Learning and AI Foundations: Producing Explainable AI (XAI) and Interpretable Machine Learning Solutions",p:"LinkedIn Learning",page:7,c:"ai"},
-{t:"Agentic AI for Developers: Concepts and Application for Enterprises",p:"LinkedIn Learning",page:8,c:"ai"},
-{t:"Artificial Intelligence Foundations: Machine Learning",p:"LinkedIn Learning",page:9,c:"ai"},
-{t:"Applied Fixed Income",p:"LinkedIn Learning",page:10,c:"finance"},
-{t:"The Data Science of Economics, Banking, and Finance",p:"LinkedIn Learning",page:11,c:"finance"},
-{t:"AI in Fintech Essential Training",p:"LinkedIn Learning",page:12,c:"finance"},
-{t:"Practical Python for Algorithmic Trading",p:"LinkedIn Learning",page:14,c:"finance"},
-{t:"Algorithmic Trading and Stocks Essential Training",p:"LinkedIn Learning",page:15,c:"finance"},
-{t:"Algorithmic Trading and Finance Models with Python, R, and Stata Essential Training",p:"LinkedIn Learning",page:16,c:"finance"},
-{t:"AI for Career Readiness",p:"Ernst & Young",page:17,c:"business"},
-{t:"Agentic AI eLearning Program",p:"Ernst & Young",page:18,c:"ai"},
-{t:"AI Powered Cybersecurity",p:"Ernst & Young",page:19,c:"ai"},
-{t:"AI in Spreadsheets",p:"Ernst & Young",page:20,c:"business"},
-{t:"AI for Productivity",p:"Ernst & Young",page:21,c:"business"},
-{t:"AI Literacy Essentials",p:"Ernst & Young",page:22,c:"ai"},
-{t:"Digital Transformation in Supply Chains",p:"LinkedIn Learning",page:23,c:"business"},
-{t:"Agentic AI: Build Your First Agentic AI System",p:"LinkedIn Learning",page:24,c:"ai"},
-{t:"Artificial Intelligence and Business Strategy (PMI Registered Education Provider)",p:"LinkedIn Learning",page:25,c:"business"},
-{t:"Artificial Intelligence and Business Strategy",p:"LinkedIn Learning",page:26,c:"business"},
-{t:"AI Basics: What Every Professional Needs to Know",p:"LinkedIn Learning",page:28,c:"ai"},
-{t:"Operationalizing AI Governance: Strategy and Foundations",p:"LinkedIn Learning",page:29,c:"business"},
-{t:"Claude Code 101: From Prompt to Product",p:"LinkedIn Learning",page:30,c:"ai"},
-{t:"Introduction to Prompt Engineering for Generative AI",p:"LinkedIn Learning",page:31,c:"ai"}
-];
+let certificateData = [];
 const certGrid=document.getElementById('certificateGrid');
 const certSearch=document.getElementById('certificateSearch');
 const certFilter=document.getElementById('certificateFilter');
@@ -134,7 +104,18 @@ certFilter.addEventListener('change',renderCertificates);
 document.getElementById('certificateClose').addEventListener('click',closeCertificate);
 certModal.addEventListener('click',e=>{if(e.target===certModal)closeCertificate();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&certModal.classList.contains('open'))closeCertificate();});
-renderCertificates();
-document.getElementById('certificateCount').textContent=certificateData.length+' UNIQUE CERTIFICATES';
+async function loadCertificates(){
+ try{
+  const response=await fetch('certificates/certificates.json');
+  if(!response.ok) throw new Error('Certificate list could not be loaded');
+  certificateData=await response.json();
+  renderCertificates();
+  document.getElementById('certificateCount').textContent=certificateData.length+' CERTIFICATES';
+ }catch(error){
+  certGrid.innerHTML='<div class="certificate-empty">The certificate list could not be loaded. Please refresh the page.</div>';
+  document.getElementById('certificateCount').textContent='CERTIFICATES UNAVAILABLE';
+ }
+}
+loadCertificates();
 document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
 </body></html>
