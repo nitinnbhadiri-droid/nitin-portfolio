@@ -1,188 +1,188 @@
 [
   {
-    "title": "Introduction to Artificial Intelligence",
-    "provider": "LinkedIn Learning",
+    "t": "Introduction to Artificial Intelligence",
+    "p": "LinkedIn Learning",
     "page": 1,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Excel with Copilot: AI-Driven Data Analysis",
-    "provider": "LinkedIn Learning",
+    "t": "Excel with Copilot: AI-Driven Data Analysis",
+    "p": "LinkedIn Learning",
     "page": 2,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "Understanding Capital Markets",
-    "provider": "LinkedIn Learning",
+    "t": "Understanding Capital Markets",
+    "p": "LinkedIn Learning",
     "page": 3,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "Claude 101 by Anthropic",
-    "provider": "LinkedIn Learning",
+    "t": "Claude 101 by Anthropic",
+    "p": "LinkedIn Learning",
     "page": 4,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Generative AI: Introduction to Large Language Models",
-    "provider": "LinkedIn Learning",
+    "t": "Generative AI: Introduction to Large Language Models",
+    "p": "LinkedIn Learning",
     "page": 5,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Excel and ChatGPT: Data Analysis Power Tips",
-    "provider": "LinkedIn Learning",
+    "t": "Excel and ChatGPT: Data Analysis Power Tips",
+    "p": "LinkedIn Learning",
     "page": 6,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "Machine Learning and AI Foundations: Producing Explainable AI (XAI) and Interpretable Machine Learning Solutions",
-    "provider": "LinkedIn Learning",
+    "t": "Machine Learning and AI Foundations: Producing Explainable AI (XAI) and Interpretable Machine Learning Solutions",
+    "p": "LinkedIn Learning",
     "page": 7,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Agentic AI for Developers: Concepts and Application for Enterprises",
-    "provider": "LinkedIn Learning",
+    "t": "Agentic AI for Developers: Concepts and Application for Enterprises",
+    "p": "LinkedIn Learning",
     "page": 8,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Artificial Intelligence Foundations: Machine Learning",
-    "provider": "LinkedIn Learning",
+    "t": "Artificial Intelligence Foundations: Machine Learning",
+    "p": "LinkedIn Learning",
     "page": 9,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Applied Fixed Income",
-    "provider": "LinkedIn Learning",
+    "t": "Applied Fixed Income",
+    "p": "LinkedIn Learning",
     "page": 10,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "The Data Science of Economics, Banking, and Finance",
-    "provider": "LinkedIn Learning",
+    "t": "The Data Science of Economics, Banking, and Finance",
+    "p": "LinkedIn Learning",
     "page": 11,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "AI in Fintech Essential Training",
-    "provider": "LinkedIn Learning",
+    "t": "AI in Fintech Essential Training",
+    "p": "LinkedIn Learning",
     "page": 12,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "Understanding Capital Markets — additional certificate copy",
-    "provider": "LinkedIn Learning",
+    "t": "Understanding Capital Markets — additional certificate copy",
+    "p": "LinkedIn Learning",
     "page": 13,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "Practical Python for Algorithmic Trading",
-    "provider": "LinkedIn Learning",
+    "t": "Practical Python for Algorithmic Trading",
+    "p": "LinkedIn Learning",
     "page": 14,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "Algorithmic Trading and Stocks Essential Training",
-    "provider": "LinkedIn Learning",
+    "t": "Algorithmic Trading and Stocks Essential Training",
+    "p": "LinkedIn Learning",
     "page": 15,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "Algorithmic Trading and Finance Models with Python, R, and Stata Essential Training",
-    "provider": "LinkedIn Learning",
+    "t": "Algorithmic Trading and Finance Models with Python, R, and Stata Essential Training",
+    "p": "LinkedIn Learning",
     "page": 16,
-    "category": "finance"
+    "c": "finance"
   },
   {
-    "title": "AI for Career Readiness",
-    "provider": "Ernst & Young",
+    "t": "AI for Career Readiness",
+    "p": "Ernst & Young",
     "page": 17,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "Agentic AI eLearning Program",
-    "provider": "Ernst & Young",
+    "t": "Agentic AI eLearning Program",
+    "p": "Ernst & Young",
     "page": 18,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "AI Powered Cybersecurity",
-    "provider": "Ernst & Young",
+    "t": "AI Powered Cybersecurity",
+    "p": "Ernst & Young",
     "page": 19,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "AI in Spreadsheets",
-    "provider": "Ernst & Young",
+    "t": "AI in Spreadsheets",
+    "p": "Ernst & Young",
     "page": 20,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "AI for Productivity",
-    "provider": "Ernst & Young",
+    "t": "AI for Productivity",
+    "p": "Ernst & Young",
     "page": 21,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "AI Literacy Essentials",
-    "provider": "Ernst & Young",
+    "t": "AI Literacy Essentials",
+    "p": "Ernst & Young",
     "page": 22,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Digital Transformation in Supply Chains",
-    "provider": "LinkedIn Learning",
+    "t": "Digital Transformation in Supply Chains",
+    "p": "LinkedIn Learning",
     "page": 23,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "Agentic AI: Build Your First Agentic AI System",
-    "provider": "LinkedIn Learning",
+    "t": "Agentic AI: Build Your First Agentic AI System",
+    "p": "LinkedIn Learning",
     "page": 24,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Artificial Intelligence and Business Strategy (PMI Registered Education Provider)",
-    "provider": "LinkedIn Learning",
+    "t": "Artificial Intelligence and Business Strategy (PMI Registered Education Provider)",
+    "p": "LinkedIn Learning",
     "page": 25,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "Artificial Intelligence and Business Strategy",
-    "provider": "LinkedIn Learning",
+    "t": "Artificial Intelligence and Business Strategy",
+    "p": "LinkedIn Learning",
     "page": 26,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "Claude 101 by Anthropic — alternate certificate copy",
-    "provider": "LinkedIn Learning",
+    "t": "Claude 101 by Anthropic — alternate certificate copy",
+    "p": "LinkedIn Learning",
     "page": 27,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "AI Basics: What Every Professional Needs to Know",
-    "provider": "LinkedIn Learning",
+    "t": "AI Basics: What Every Professional Needs to Know",
+    "p": "LinkedIn Learning",
     "page": 28,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Operationalizing AI Governance: Strategy and Foundations",
-    "provider": "LinkedIn Learning",
+    "t": "Operationalizing AI Governance: Strategy and Foundations",
+    "p": "LinkedIn Learning",
     "page": 29,
-    "category": "business"
+    "c": "business"
   },
   {
-    "title": "Claude Code 101: From Prompt to Product",
-    "provider": "LinkedIn Learning",
+    "t": "Claude Code 101: From Prompt to Product",
+    "p": "LinkedIn Learning",
     "page": 30,
-    "category": "ai"
+    "c": "ai"
   },
   {
-    "title": "Introduction to Prompt Engineering for Generative AI",
-    "provider": "LinkedIn Learning",
+    "t": "Introduction to Prompt Engineering for Generative AI",
+    "p": "LinkedIn Learning",
     "page": 31,
-    "category": "ai"
+    "c": "ai"
   }
 ]
