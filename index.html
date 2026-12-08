@@ -19,6 +19,11 @@ section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:gr
 @media(max-width:760px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;gap:15px}.navlinks.open{display:flex}.menu{display:block}.hero{padding:75px 0 60px}.hero:after{width:250px;height:250px;right:-150px}.section-head,.timeline{grid-template-columns:1fr;gap:12px}.about-grid,.project-grid,.skills-grid,.edu,.contact{grid-template-columns:1fr}.hero-foot{margin-top:40px}.contact{padding:30px}.facts{grid-template-columns:1fr 1fr}section{padding:60px 0}footer{flex-direction:column}}
 
 /* Certificate gallery */
+.certificate-dropdown summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px 20px;font-weight:800;font-size:.9rem;color:var(--deep)}
+.certificate-dropdown summary::-webkit-details-marker{display:none}
+.certificate-dropdown summary:after{content:"▾";font-size:1.2rem}
+.certificate-dropdown[open] summary{margin-bottom:22px}
+.certificate-dropdown[open] summary:after{content:"▴"}
 #certificates{background:#eaf0e6}
 .certificate-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:25px}
 .certificate-count{display:inline-flex;align-items:center;gap:9px;background:var(--deep);color:#fff;padding:10px 15px;border-radius:5px;font-size:.8rem;font-weight:800}
@@ -59,14 +64,15 @@ section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:gr
 
 <section id="certificates"><div class="wrap">
 <div class="section-head"><div class="mono">05 / CERTIFICATES</div><div><h2>Proof of learning.<br>Progress in practice.</h2><p>A collection of professional learning achievements across artificial intelligence, business analytics, finance, technology and career readiness. Select any certificate to view the original document.</p></div></div>
-<div class="certificate-intro"><span class="mono">MY LEARNING ARCHIVE · 2026</span><span class="certificate-count">29 UNIQUE CERTIFICATES</span></div>
+<div class="certificate-intro"><span class="mono">MY LEARNING ARCHIVE · 2026</span><span class="certificate-count" id="certificateCount">29 UNIQUE CERTIFICATES</span></div>
+<details class="certificate-dropdown"><summary>View all certificates</summary>
 <div class="certificate-tools"><input id="certificateSearch" type="search" placeholder="Search certificates or skills..." aria-label="Search certificates"><select id="certificateFilter" aria-label="Filter certificates"><option value="all">All certificates</option><option value="linkedin">LinkedIn Learning</option><option value="ey">Ernst & Young</option><option value="ai">Artificial Intelligence</option><option value="finance">Finance & Markets</option><option value="business">Business & Professional</option></select></div>
 <div class="certificate-grid" id="certificateGrid">
 <div class="certificate-empty">Loading certificate gallery…</div>
 </div></div></section>
 
 <section id="education"><div class="wrap"><div class="section-head"><div class="mono">05 / EDUCATION</div><div><h2>Building my<br>foundation.</h2><p>Academic background and additional learning.</p></div></div><div class="edu"><div class="edu-card"><div class="year">AUG 2026 – PRESENT</div><h3>MBA, Business Analytics</h3><p>Lovely Professional University · Phagwara, Punjab</p></div><div class="edu-card"><div class="year">2021 – 2024</div><h3>BMS, Marketing</h3><p>N.E.S Ratnam College (Mumbai University) · Mumbai, Maharashtra</p></div></div><h3 style="margin:34px 0 16px">Certifications & courses</h3><div class="certs"><span class="cert">Agentic AI · 2026</span><span class="cert">Python for Data Analysis</span><span class="cert">Microsoft Excel · Basic to Advanced · 2026</span><span class="cert">Power BI for Business Analytics · 2026</span><span class="cert">SQL for Data Analysis · 2026</span></div></div></section>
-<section id="contact"><div class="wrap"><div class="contact"><div><div class="mono">06 / CONTACT</div><h2>Let's build<br>something useful.</h2><p>Open to connecting about opportunities, collaborations and conversations around business and analytics.</p></div><div class="contact-links"><a href="mailto:Nitinnbhadiri@gmail.com">Nitinnbhadiri@gmail.com ↗</a><a href="tel:+919324623365">+91 9324623365 ↗</a><a href="https://linkedin.com/in/nitin-bhadiri-244b08247" target="_blank" rel="noopener">LinkedIn profile ↗</a><span style="font-size:.8rem;color:#c4d3c9">Mumbai, Maharashtra, India</span></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="mono">06 / CONTACT</div><h2>Let's build<br>something useful.</h2><p>Open to connecting about opportunities, collaborations and conversations around business and analytics.</p></div><div class="contact-links"><a href="mailto:Nitinnbhadiri@gmail.com">Nitinnbhadiri@gmail.com ↗</a><a href="tel:+919324623365">+91 9324623365 ↗</a><a href="https://linkedin.com/in/nitin-bhadiri-244b08247" target="_blank" rel="noopener">LinkedIn profile ↗</a><span style="font-size:.8rem;color:#c4d3c9">Mumbai, Maharashtra, India</span></div></div></details></div></section>
 </main><footer class="wrap"><span>© <span id="year"></span> Nitin Bhadiri</span><a href="#home">Back to top ↑</a></footer>
 <div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-label="Certificate viewer"><div class="certificate-dialog"><div class="certificate-modal-head"><strong id="certificateModalTitle">Certificate</strong><div class="certificate-modal-actions"><a id="certificateDownload" href="certificates/all-certificates.pdf" download>Download PDF ↓</a><button type="button" id="certificateClose" aria-label="Close certificate viewer">Close ✕</button></div></div><iframe id="certificateFrame" title="Certificate PDF viewer" src="about:blank"></iframe></div></div>
 <script>
@@ -129,5 +135,6 @@ document.getElementById('certificateClose').addEventListener('click',closeCertif
 certModal.addEventListener('click',e=>{if(e.target===certModal)closeCertificate();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&certModal.classList.contains('open'))closeCertificate();});
 renderCertificates();
+document.getElementById('certificateCount').textContent=certificateData.length+' UNIQUE CERTIFICATES';
 document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
 </body></html>
