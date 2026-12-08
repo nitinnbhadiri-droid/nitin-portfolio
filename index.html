@@ -17,18 +17,117 @@ section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:gr
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}.edu-card{padding:27px;background:var(--card);border:1px solid var(--line);border-radius:9px}.edu-card .year{font-family:'DM Mono';font-size:.72rem;color:var(--muted)}.edu-card h3{margin:12px 0 4px;font-size:1.2rem}.edu-card p{margin:0;color:var(--muted);font-size:.88rem}.certs{display:flex;flex-wrap:wrap;gap:10px}.cert{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 15px;font-size:.82rem;font-weight:700}
 .contact{background:var(--deep);color:#f5f6ef;border-radius:12px;padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px}.contact h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.07em;margin:12px 0}.contact p{color:#c4d3c9}.contact-links{display:flex;flex-direction:column;gap:12px;justify-content:center}.contact-links a{border-bottom:1px solid #668477;padding:12px 0;font-weight:700;overflow-wrap:anywhere}.contact .mono{color:#b9ef76}footer{padding:25px 0;color:var(--muted);font-size:.75rem;display:flex;justify-content:space-between;gap:12px}
 @media(max-width:760px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;gap:15px}.navlinks.open{display:flex}.menu{display:block}.hero{padding:75px 0 60px}.hero:after{width:250px;height:250px;right:-150px}.section-head,.timeline{grid-template-columns:1fr;gap:12px}.about-grid,.project-grid,.skills-grid,.edu,.contact{grid-template-columns:1fr}.hero-foot{margin-top:40px}.contact{padding:30px}.facts{grid-template-columns:1fr 1fr}section{padding:60px 0}footer{flex-direction:column}}
+
+/* Certificate gallery */
+#certificates{background:#eaf0e6}
+.certificate-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:25px}
+.certificate-count{display:inline-flex;align-items:center;gap:9px;background:var(--deep);color:#fff;padding:10px 15px;border-radius:5px;font-size:.8rem;font-weight:800}
+.certificate-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.certificate-tools input,.certificate-tools select{font:inherit;font-size:.85rem;padding:11px 13px;border:1px solid #cbd5c8;border-radius:5px;background:#fffefa;color:var(--ink)}
+.certificate-tools input{flex:1;min-width:210px}
+.certificate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.certificate-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:20px;display:flex;flex-direction:column;min-height:190px;transition:transform .2s,border-color .2s;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.certificate-card:hover{transform:translateY(-4px);border-color:#7da56c;box-shadow:0 12px 28px #203b2812}
+.certificate-card .cert-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.certificate-card .cert-provider{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;font-size:.65rem;color:var(--deep);font-weight:700}
+.certificate-card .cert-page{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted)}
+.certificate-card h3{font-size:1rem;line-height:1.35;letter-spacing:-.035em;margin:19px 0 9px}
+.certificate-card p{font-size:.78rem;color:var(--muted);margin:0}
+.certificate-card .cert-open{margin-top:auto;padding-top:18px;font-size:.75rem;font-weight:800;color:var(--deep)}
+.certificate-empty{grid-column:1/-1;background:#fffefa;border:1px dashed #bdc9ba;padding:25px;border-radius:8px;color:var(--muted)}
+.certificate-modal{position:fixed;inset:0;z-index:1000;background:#101914e8;display:none;align-items:center;justify-content:center;padding:24px}
+.certificate-modal.open{display:flex}
+.certificate-dialog{width:min(1100px,100%);height:min(90vh,850px);background:#f8f8f4;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 80px #0006}
+.certificate-modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.certificate-modal-head strong{font-size:.9rem}
+.certificate-modal-actions{display:flex;align-items:center;gap:10px}
+.certificate-modal-actions a,.certificate-modal-actions button{font:inherit;font-size:.75rem;font-weight:800;padding:9px 12px;border:1px solid #bdc9ba;border-radius:5px;background:#fff;color:var(--ink);cursor:pointer}
+.certificate-modal iframe{border:0;width:100%;height:100%;background:#e7e9e5}
+@media(max-width:900px){.certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.certificate-grid{grid-template-columns:1fr}.certificate-modal{padding:8px}.certificate-dialog{height:94vh}.certificate-modal-head{align-items:flex-start}.certificate-modal-head strong{max-width:42%}.certificate-modal-actions{gap:5px}.certificate-modal-actions a,.certificate-modal-actions button{padding:8px;font-size:.68rem}}
+
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#home">NB<span>.</span></a><div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div><button class="menu" id="menu" aria-label="Toggle navigation">☰</button></nav></header>
+<header><nav class="wrap"><a class="brand" href="#home">NB<span>.</span></a><div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#education">Education</a><a href="#contact">Contact</a></div><button class="menu" id="menu" aria-label="Toggle navigation">☰</button></nav></header>
 <main id="home">
-<div class="hero wrap"><div class="eyebrow mono"><span class="dot"></span> MBA BUSINESS ANALYTICS · LOVELY PROFESSIONAL UNIVERSITY</div><h1>Hi, I'm<br><em>Nitin Bhadiri.</em></h1><p>Bringing together business relationships, marketing experience and analytical thinking to turn information into better business decisions.</p><div class="actions"><a class="btn" href="#projects">Explore my work ↗</a><a class="btn alt" href="#contact">Get in touch</a><a class="btn alt" href="Nitin-Bhadiri-CV.docx" download>Download CV ↓</a></div><div class="hero-foot"><span>Based in Mumbai, Maharashtra</span><span>8 months' professional experience</span><span>Marketing · Analytics · Banking</span></div></div>
+<div class="hero wrap"><div class="eyebrow mono"><span class="dot"></span> MBA BUSINESS ANALYTICS · LOVELY PROFESSIONAL UNIVERSITY</div><h1>Hi, I'm<br><em>Nitin Bhadiri.</em></h1><p>Bringing together business relationships, marketing experience and analytical thinking to turn information into better business decisions.</p><div class="actions"><a class="btn" href="#certificates">View my certificates ↗</a><a class="btn alt" href="#projects">Explore my work</a><a class="btn alt" href="#contact">Get in touch</a><a class="btn alt" href="Nitin-Bhadiri-CV.docx" download>Download CV ↓</a></div><div class="hero-foot"><span>Based in Mumbai, Maharashtra</span><span>8 months' professional experience</span><span>Marketing · Analytics · Banking</span></div></div>
 <section id="about"><div class="wrap"><div class="section-head"><div class="mono">01 / ABOUT</div><div><h2>Business mindset.<br>Analytical direction.</h2><p>A little about my background and what I bring to the table.</p></div></div><div class="about-grid"><div class="about-copy"><p>I'm currently pursuing an MBA in Business Analytics at Lovely Professional University, building on a Bachelor of Management Studies degree with a specialization in Marketing from Mumbai University.</p><p>I bring 8 months of professional experience as a Business Relationship Executive, with hands-on exposure to customer handling, client relationships, banking customer profiles and business development. My interests sit at the intersection of marketing, finance, technology and data.</p><p>I'm keen to apply analytical tools and business understanding to solve problems, uncover insights and support data-informed decisions.</p></div><div class="fact-panel"><div class="facts"><div class="fact"><strong>MBA</strong><small>Business Analytics</small></div><div class="fact"><strong>2024</strong><small>BMS graduation</small></div><div class="fact"><strong>8 months</strong><small>Work experience</small></div><div class="fact"><strong>₹5,000+</strong><small>Project profit generated</small></div></div></div></div></div></section>
 <section id="experience"><div class="wrap"><div class="section-head"><div class="mono">02 / EXPERIENCE</div><div><h2>Where I've<br>made an impact.</h2><p>Experience in customer relationships, banking services and business support.</p></div></div><div class="timeline"><div class="date"><strong>Jun 2025 – Mar 2026</strong><span>8 months</span></div><div class="role"><h3>Business Relationship Executive</h3><div class="company">Pace Setters Business Solutions · Mumbai</div><ul><li>Identified customer requirements, promoted relevant banking products and services, generated business opportunities, and strengthened customer loyalty.</li><li>Built and maintained strong customer relationships by understanding client needs, addressing queries, and ensuring customer satisfaction.</li><li>Handled customer inquiries, complaints, and service requests while providing timely and effective solutions.</li><li>Managed and updated customer information, maintained records, and assisted clients with banking products and services.</li></ul></div></div></div></section>
 <section id="projects"><div class="wrap"><div class="section-head"><div class="mono">03 / PROJECTS</div><div><h2>Learning by<br>doing.</h2><p>Academic projects that connect data, business and practical execution.</p></div></div><div class="project-grid"><article class="project"><span class="num">PROJECT 01 · AUG 2026—PRESENT</span><h3>Business Analytics Projects</h3><p>Worked on data analysis and visualization projects using Excel, SQL and Power BI; analyzed business datasets to derive insights and recommendations.</p><div class="tagline">EXCEL / SQL / POWER BI</div></article><article class="project"><span class="num">PROJECT 02 · MARKETING</span><h3>Student-Created Brand</h3><p>Collaborated with a team to create and market a brand, supporting product planning, promotion and sales; generated ₹5,000+ profit through the project.</p><div class="tagline">PRODUCT / PROMOTION / SALES</div></article><article class="project"><span class="num">PROJECT 03 · FINANCE</span><h3>Finance Research Paper</h3><p>Collaborated on a finance group project and contributed to preparing and publishing a research paper, applying financial research and analysis skills.</p><div class="tagline">FINANCIAL RESEARCH / ANALYSIS</div></article></div></div></section>
 <section id="skills"><div class="wrap"><div class="section-head"><div class="mono">04 / SKILLS</div><div><h2>Tools, thinking<br>& teamwork.</h2><p>A blend of technical capabilities, business knowledge and interpersonal strengths.</p></div></div><div class="skills-grid"><div class="skillbox"><h3>Tools & Technology</h3><div class="chips"><span class="chip">Python</span><span class="chip">MS Excel</span><span class="chip">Power BI</span><span class="chip">SQL (Basic)</span><span class="chip">MS Office</span><span class="chip">Tally (Basic)</span></div></div><div class="skillbox"><h3>Business & Analysis</h3><div class="chips"><span class="chip">Data Analysis</span><span class="chip">Financial Analysis</span><span class="chip">Accounting</span><span class="chip">Data Visualization</span><span class="chip">Problem Solving</span><span class="chip">Report Preparation</span><span class="chip">Attention to Detail</span></div></div><div class="skillbox"><h3>Professional Strengths</h3><div class="chips"><span class="chip">Communication</span><span class="chip">Teamwork</span><span class="chip">Time Management</span><span class="chip">Adaptability</span><span class="chip">Analytical Thinking</span></div></div></div></div></section>
+
+<section id="certificates"><div class="wrap">
+<div class="section-head"><div class="mono">05 / CERTIFICATES</div><div><h2>Proof of learning.<br>Progress in practice.</h2><p>A collection of professional learning achievements across artificial intelligence, business analytics, finance, technology and career readiness. Select any certificate to view the original document.</p></div></div>
+<div class="certificate-intro"><span class="mono">MY LEARNING ARCHIVE · 2026</span><span class="certificate-count">29 UNIQUE CERTIFICATES</span></div>
+<div class="certificate-tools"><input id="certificateSearch" type="search" placeholder="Search certificates or skills..." aria-label="Search certificates"><select id="certificateFilter" aria-label="Filter certificates"><option value="all">All certificates</option><option value="linkedin">LinkedIn Learning</option><option value="ey">Ernst & Young</option><option value="ai">Artificial Intelligence</option><option value="finance">Finance & Markets</option><option value="business">Business & Professional</option></select></div>
+<div class="certificate-grid" id="certificateGrid">
+<div class="certificate-empty">Loading certificate gallery…</div>
+</div></div></section>
+
 <section id="education"><div class="wrap"><div class="section-head"><div class="mono">05 / EDUCATION</div><div><h2>Building my<br>foundation.</h2><p>Academic background and additional learning.</p></div></div><div class="edu"><div class="edu-card"><div class="year">AUG 2026 – PRESENT</div><h3>MBA, Business Analytics</h3><p>Lovely Professional University · Phagwara, Punjab</p></div><div class="edu-card"><div class="year">2021 – 2024</div><h3>BMS, Marketing</h3><p>N.E.S Ratnam College (Mumbai University) · Mumbai, Maharashtra</p></div></div><h3 style="margin:34px 0 16px">Certifications & courses</h3><div class="certs"><span class="cert">Agentic AI · 2026</span><span class="cert">Python for Data Analysis</span><span class="cert">Microsoft Excel · Basic to Advanced · 2026</span><span class="cert">Power BI for Business Analytics · 2026</span><span class="cert">SQL for Data Analysis · 2026</span></div></div></section>
 <section id="contact"><div class="wrap"><div class="contact"><div><div class="mono">06 / CONTACT</div><h2>Let's build<br>something useful.</h2><p>Open to connecting about opportunities, collaborations and conversations around business and analytics.</p></div><div class="contact-links"><a href="mailto:Nitinnbhadiri@gmail.com">Nitinnbhadiri@gmail.com ↗</a><a href="tel:+919324623365">+91 9324623365 ↗</a><a href="https://linkedin.com/in/nitin-bhadiri-244b08247" target="_blank" rel="noopener">LinkedIn profile ↗</a><span style="font-size:.8rem;color:#c4d3c9">Mumbai, Maharashtra, India</span></div></div></div></section>
 </main><footer class="wrap"><span>© <span id="year"></span> Nitin Bhadiri</span><a href="#home">Back to top ↑</a></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
+<div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-label="Certificate viewer"><div class="certificate-dialog"><div class="certificate-modal-head"><strong id="certificateModalTitle">Certificate</strong><div class="certificate-modal-actions"><a id="certificateDownload" href="certificates/all-certificates.pdf" download>Download PDF ↓</a><button type="button" id="certificateClose" aria-label="Close certificate viewer">Close ✕</button></div></div><iframe id="certificateFrame" title="Certificate PDF viewer" src="about:blank"></iframe></div></div>
+<script>
+const certificateData = [
+{t:"Introduction to Artificial Intelligence",p:"LinkedIn Learning",page:1,c:"ai"},
+{t:"Excel with Copilot: AI-Driven Data Analysis",p:"LinkedIn Learning",page:2,c:"business"},
+{t:"Understanding Capital Markets",p:"LinkedIn Learning",page:3,c:"finance"},
+{t:"Claude 101 by Anthropic",p:"LinkedIn Learning",page:4,c:"ai"},
+{t:"Generative AI: Introduction to Large Language Models",p:"LinkedIn Learning",page:5,c:"ai"},
+{t:"Excel and ChatGPT: Data Analysis Power Tips",p:"LinkedIn Learning",page:6,c:"business"},
+{t:"Machine Learning and AI Foundations: Producing Explainable AI (XAI) and Interpretable Machine Learning Solutions",p:"LinkedIn Learning",page:7,c:"ai"},
+{t:"Agentic AI for Developers: Concepts and Application for Enterprises",p:"LinkedIn Learning",page:8,c:"ai"},
+{t:"Artificial Intelligence Foundations: Machine Learning",p:"LinkedIn Learning",page:9,c:"ai"},
+{t:"Applied Fixed Income",p:"LinkedIn Learning",page:10,c:"finance"},
+{t:"The Data Science of Economics, Banking, and Finance",p:"LinkedIn Learning",page:11,c:"finance"},
+{t:"AI in Fintech Essential Training",p:"LinkedIn Learning",page:12,c:"finance"},
+{t:"Practical Python for Algorithmic Trading",p:"LinkedIn Learning",page:14,c:"finance"},
+{t:"Algorithmic Trading and Stocks Essential Training",p:"LinkedIn Learning",page:15,c:"finance"},
+{t:"Algorithmic Trading and Finance Models with Python, R, and Stata Essential Training",p:"LinkedIn Learning",page:16,c:"finance"},
+{t:"AI for Career Readiness",p:"Ernst & Young",page:17,c:"business"},
+{t:"Agentic AI eLearning Program",p:"Ernst & Young",page:18,c:"ai"},
+{t:"AI Powered Cybersecurity",p:"Ernst & Young",page:19,c:"ai"},
+{t:"AI in Spreadsheets",p:"Ernst & Young",page:20,c:"business"},
+{t:"AI for Productivity",p:"Ernst & Young",page:21,c:"business"},
+{t:"AI Literacy Essentials",p:"Ernst & Young",page:22,c:"ai"},
+{t:"Digital Transformation in Supply Chains",p:"LinkedIn Learning",page:23,c:"business"},
+{t:"Agentic AI: Build Your First Agentic AI System",p:"LinkedIn Learning",page:24,c:"ai"},
+{t:"Artificial Intelligence and Business Strategy (PMI Registered Education Provider)",p:"LinkedIn Learning",page:25,c:"business"},
+{t:"Artificial Intelligence and Business Strategy",p:"LinkedIn Learning",page:26,c:"business"},
+{t:"AI Basics: What Every Professional Needs to Know",p:"LinkedIn Learning",page:28,c:"ai"},
+{t:"Operationalizing AI Governance: Strategy and Foundations",p:"LinkedIn Learning",page:29,c:"business"},
+{t:"Claude Code 101: From Prompt to Product",p:"LinkedIn Learning",page:30,c:"ai"},
+{t:"Introduction to Prompt Engineering for Generative AI",p:"LinkedIn Learning",page:31,c:"ai"}
+];
+const certGrid=document.getElementById('certificateGrid');
+const certSearch=document.getElementById('certificateSearch');
+const certFilter=document.getElementById('certificateFilter');
+const certModal=document.getElementById('certificateModal');
+const certFrame=document.getElementById('certificateFrame');
+const certTitle=document.getElementById('certificateModalTitle');
+const certDownload=document.getElementById('certificateDownload');
+function renderCertificates(){
+ const q=certSearch.value.trim().toLowerCase(), f=certFilter.value;
+ const items=certificateData.filter(x=>(f==='all'||x.p.toLowerCase().includes(f==='ey'?'ernst':f==='linkedin'?'linkedin': '\\0')||x.c===f)&&(!q||(x.t+' '+x.p+' '+x.c).toLowerCase().includes(q)));
+ certGrid.innerHTML=items.length?items.map(x=>'<button class="certificate-card" type="button" data-page="'+x.page+'" data-title="'+x.t.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"><span class="cert-top"><span class="cert-provider">'+x.p+'</span><span class="cert-page">PAGE '+x.page+'</span></span><h3>'+x.t+'</h3><p>'+({ai:'Artificial Intelligence & Technology',finance:'Finance, Markets & Trading',business:'Business & Professional Skills'}[x.c])+'</p><span class="cert-open">View certificate ↗</span></button>').join(''):'<div class="certificate-empty">No certificates match your search. Try another keyword or category.</div>';
+ certGrid.querySelectorAll('.certificate-card').forEach(b=>b.addEventListener('click',()=>openCertificate(Number(b.dataset.page),b.dataset.title)));
+}
+function openCertificate(page,title){
+ const pdf='certificates/all-certificates.pdf';
+ certTitle.textContent=title;
+ certFrame.src=pdf+'#page='+page+'&view=FitH';
+ certDownload.href=pdf;
+ certModal.classList.add('open');
+ document.body.style.overflow='hidden';
+}
+function closeCertificate(){certModal.classList.remove('open');certFrame.src='about:blank';document.body.style.overflow='';}
+certSearch.addEventListener('input',renderCertificates);
+certFilter.addEventListener('change',renderCertificates);
+document.getElementById('certificateClose').addEventListener('click',closeCertificate);
+certModal.addEventListener('click',e=>{if(e.target===certModal)closeCertificate();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&certModal.classList.contains('open'))closeCertificate();});
+renderCertificates();
+document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
 </body></html>
